@@ -291,8 +291,9 @@ A record has a body or a proof file, not both.
 
 ## Reported blocks
 
-`data/reported-blocks.jsonl` lists blocks that a contemporary source reported as invalid but whose failure the dataset cannot establish, usually because the header or body is lost.
-They are not admitted records: nothing in the rule tables applies to them, and a body or proof file for one of them is an error until it becomes a record.
+`data/reported-blocks.jsonl` lists blocks reported as invalid whose failure the dataset cannot establish, usually because the header or body is missing.
+A later `getchaintips` dump can identify a tip by height and full hash with status `invalid`. That status records the node's view of the branch. It does not identify a consensus rule or say when the node marked the branch invalid.
+The rule tables apply only to admitted records. CI rejects a body or proof file for a block that is still in the reported ledger.
 One object per line, sorted by `(height, hash)`, with the same encoding rules as the main file.
 
 | Field | Type | Meaning |
@@ -301,6 +302,6 @@ One object per line, sorted by `(height, hash)`, with the same encoding rules as
 | `hash` | string | Reported block hash, the unique key; it must not appear in `data/invalid-blocks.jsonl`. |
 | `header` | string | 80-byte header in hex, when recovered; it must hash to `hash` and meet its own target. |
 | `reported_failure` | string | What the report claims, in a few words. |
-| `sources` | array | HTTP(S) URLs of the reports. |
+| `sources` | array | HTTP(S) URLs for the report and related evidence, including any conflicting observations. |
 
 CI checks these fields, the header when present, the ordering and the overlap; it does not verify the reports.

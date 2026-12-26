@@ -464,8 +464,8 @@ def reported_page(reported: list[dict[str, Any]]) -> tuple[str, str]:
         rows.append(f"""<tr id="{record['hash']}"><td class="num mono">{record['height']}</td>
 <td class="mono wrap-all">{record['hash']}</td><td>{recovered}</td><td>{esc(record['reported_failure'])}</td><td>{sources}</td></tr>""")
     body = f"""<h1>Reported blocks</h1>
-<p class="sub">Blocks a contemporary source reported as invalid, not admitted because the header or block needed to establish the failure is missing.</p>
-<div class="prose"><p>Issues labelled <a href="{REPO_URL}/issues?q=label%3Areported"><code>reported</code></a> record what has been searched for each case and are the place to bring the missing data.
+<p class="sub">These blocks were reported as invalid, sometimes only in a later node dump. The available evidence does not establish a consensus failure.</p>
+<div class="prose"><p>Issues labelled <a href="{REPO_URL}/issues?q=label%3Areported"><code>reported</code></a> track searches for missing headers and bodies.
 The <a href="{root_of(path)}notes/#reported-blocks">notes</a> describe each group.</p></div>
 <div class="table"><table>
 <thead><tr><th class="num">height</th><th>hash</th><th>recovered</th><th>reported failure</th><th>sources</th></tr></thead>

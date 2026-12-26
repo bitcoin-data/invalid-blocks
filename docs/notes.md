@@ -43,20 +43,38 @@ The blocks built on 74638 in August 2010 were not preserved. The two reported de
 
 ## Reported blocks
 
-`data/reported-blocks.jsonl` keeps fourteen blocks that were reported as invalid but cannot be admitted.
-Three Eligius blocks of September 2012 were reported as coinbase overpayments alongside the admitted 197438; 197883's header survives but its other transaction and fee do not, and 197701 and 197705 are known only by hash.
-P2Pool's 212048 is known from a December 2012 `InvalidChainFound` report and a node-history dump, without a header or a rejection reason.
+`data/reported-blocks.jsonl` lists fifteen blocks reported as invalid whose failures remain unverified.
+
+[Luke-Jr](https://github.com/bitcoin-data/irc-logs/blob/9a591e7c0415e2be54ebe0b04710866e822bd100/logs/bitcoin-dev/2012/2012-09-09.log#L975-L996) reported three Eligius coinbase overpayments in September 2012 alongside the admitted 197438.
+For 197701 and 197705 we have only the hashes.
+For 197883, [I0coin block 438779](https://github.com/deadmanoz/merge-mining-research/blob/622716e8d29405d81cb7106549be6c4cca51ff24/data/validated-stales/i0coin_validated_stales.csv#L30) preserves the Bitcoin header and coinbase. The 47 coinbase outputs pay 50.0005 BTC.
+The coinbase and the [other transaction's ID](https://github.com/bitcoin-data/invalid-blocks/issues/18) reproduce the header's Merkle root. The other transaction is missing, so we cannot check whether its fee covered the extra 50,000 sat.
+
+[Syke](https://bitcointalk.org/index.php?topic=1403436.msg14244002#msg14244002) posted a [`getchaintips` dump](https://pastebin.com/raw/LZxst5vD) in March 2016 ([archived copy](https://web.archive.org/web/20220518172624/https://pastebin.com/LZxst5vD)).
+It lists two one-block branches as `invalid`, at 212048 and 214217.
+In December 2012 [gmaxwell](https://github.com/bitcoin-data/irc-logs/blob/9a591e7c0415e2be54ebe0b04710866e822bd100/logs/bitcoin-dev/2012/2012-12-13.log#L90-L95) attributed 212048 to P2Pool and posted an `InvalidChainFound` line matching its height and hash prefix. His log gave no reason.
+For 214217 the dump is the only known report of invalidity. It does not say when or why the node marked the tip invalid.
+We have neither the header nor the body of either block.
+
 Two version-1 blocks, 227938 and 227939, arrived on 25 March 2013, the day BIP34 made version 2 mandatory; a bitcointalk post and #bitcoin-dev that day give both hashes, and a node's log shows 227938 failing with `rejected nVersion=1 block`, but no header survives.
-Five version-2 hashes from the BIP66 and BIP65 windows come from a March 2017 bitcoin-dev message and still lack headers.
-Bitcoin Unlimited's 450529 has a recovered header and a reported size of 1000023 bytes, but no body bytes to establish it.
+
+A [March 2017 bitcoin-dev post](https://gnusha.org/pi/bitcoindev/48d3940ab1a2bd53c6e056ce7fbcd361@cock.lu/) lists ten hashes with `bad-version(0x00000002)`.
+Five headers are still missing, at 363997, 364261, 367195, 386682 and 387396.
+Syke's dump gives the heights of the last four and marks them `valid-fork`.
+It also marks 363726, 363847, 363967 and 364341 from that post as `valid-fork`, though their recovered headers confirm version 2 after BIP66 enforcement.
 
 On [5 July 2015](https://github.com/bitcoin-data/irc-logs/blob/9a591e7c0415e2be54ebe0b04710866e822bd100/logs/bitcoin-wizards/2015/2015-07-05.log#L420-L449), gmaxwell reported a three-block fork starting with MegaBigPower and linked the tip at 363999.
 The [next day's discussion](https://github.com/bitcoin-data/irc-logs/blob/9a591e7c0415e2be54ebe0b04710866e822bd100/logs/bitcoin-wizards/2015/2015-07-06.log#L140-L177) identifies 363997 as version 2 and gives the three hash prefixes. The [archived Bitcoin Wiki](https://web.archive.org/web/20150707030618/https://en.bitcoin.it/wiki/July_2015_Forks#Invalid_Block_Hashes) lists the full hashes in order.
 The [header of 363999](https://github.com/bitcoin-data/invalid-blocks/issues/19#issuecomment-7971340436), recovered using an [archived WebBTC page](https://web.archive.org/web/20150706234818/http://webbtc.com:80/block/000000000000000012dbd422d7bf1c4b55982c37b390d4613dcee00d31741c6a), hashes to the reported tip and meets its proof-of-work target.
-It has version 3 and names 363998 as its parent.
+It has version 3 and names 363998 as its parent. Syke's dump lists 363999 as the tip of a three-block `valid-fork` branch.
 We still need the header of 363997 to check the version violation and the header of 363998 to establish that it builds on 363997. All three remain in the reported ledger.
 
-Issues labelled [`reported`](https://github.com/bitcoin-data/invalid-blocks/issues?q=label%3Areported) record what has already been searched for each incident and are the place to bring the missing header or body.
+On 29 January 2017 Bitcoin.com mined 450529 with [Bitcoin Unlimited](https://bitco.in/forum/threads/buir-2017-01-29-statement-regarding-excessive-block-by-bitcoin-unlimited-software-29-jan-2017.1790/).
+[The pool's log](https://web.archive.org/web/20180218210030id_/https://forum.bitcoin.com/mining/bitcoin-com-s-excessive-block-pool-analysis-t16844.html) gives the full hash, 2,290 transactions and a size of 1,000,023 bytes, 23 over the 1,000,000-byte limit.
+[Andrew Poelstra's August 2017 dump](https://download.wpsoftware.net/bitcoin/chaintips-2017-08-26.txt) lists the same hash as a one-block branch with status `invalid` and gives no reason.
+We have the header, but checking the reported size requires the complete block.
+
+Issues labelled [`reported`](https://github.com/bitcoin-data/invalid-blocks/issues?q=label%3Areported) track searches for missing headers and bodies.
 
 ## Incident notes
 

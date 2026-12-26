@@ -51,6 +51,7 @@ When the pool is known, give `pool` with `pool_basis`: `tag` for a coinbase tag,
 A tag or address attribution needs a body or a coinbase proof; a report or mining-pools listing goes in `pool_provenance`.
 
 A block whose failure is only reported goes in [`data/reported-blocks.jsonl`](data/reported-blocks.jsonl) with its sources, until the evidence turns up.
+A later `getchaintips` dump can [document a report](docs/schema.md#reported-blocks) even when the reason for an `invalid` status is unknown.
 
 Include all available `observations`, with a source and provenance URL for each.
 Distinct child-chain blocks and independent observers remain separate observations.
